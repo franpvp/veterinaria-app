@@ -1,0 +1,14 @@
+:root { --footer-h: 72px; }
+body { padding-bottom: var(--footer-h); }
+
+footer.fixed-bottom,
+footer.footer-fixed{
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  width: 100%;
+  z-index: 1030;
+  height: var(--footer-h);
+}
+
+/* estética opcional */
+footer { box-shadow: 0 -2px 12px rgba(0,0,0,.06); }

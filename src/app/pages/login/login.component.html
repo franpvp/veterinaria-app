@@ -1,0 +1,30 @@
+<h2 class="section-title">Login</h2>
+
+<form class="form-card mt-3" (ngSubmit)="login()">
+  <div class="row g-3">
+    <div class="col-12 col-md-6">
+      <label class="form-label form-required">Email</label>
+      <input class="form-control" [(ngModel)]="email" name="email" required placeholder="usuario@correo.cl">
+      <div class="form-help text-muted">Usa cualquier email (demo).</div>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label class="form-label form-required">Contraseña</label>
+      <input type="password" class="form-control" [(ngModel)]="password" name="password" required>
+      <div class="form-help text-muted">No se valida contra backend en este demo.</div>
+    </div>
+
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="adm" [(ngModel)]="isAdmin" name="isAdmin">
+        <label class="form-check-label" for="adm">Entrar como Administrador</label>
+      </div>
+      <div class="form-help text-muted">Marca para acceder al Panel Admin.</div>
+    </div>
+  </div>
+
+  <div class="mt-3 d-flex gap-2">
+    <button class="btn btn-brand" type="submit">Ingresar</button>
+    <a class="btn btn-outline-secondary" routerLink="/register">Crear cuenta</a>
+  </div>
+</form>

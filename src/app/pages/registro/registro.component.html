@@ -1,0 +1,115 @@
+<h2 class="section-title">Registro de Cliente y Mascotas</h2>
+
+<form [formGroup]="form" class="form-shell mt-3">
+  <!-- Datos del cliente -->
+  <fieldset class="form-section">
+    <legend>Datos del cliente</legend>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <label class="form-label form-required">RUT</label>
+        <input class="form-control" formControlName="rut" placeholder="12.345.678-9">
+        <div class="form-help text-danger" *ngIf="form.get('rut')?.touched && form.get('rut')?.hasError('required')">
+          El RUT es obligatorio.
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label class="form-label form-required">Nombre</label>
+        <input class="form-control" formControlName="nombre">
+        <div class="form-help text-danger" *ngIf="form.get('nombre')?.touched && form.get('nombre')?.hasError('required')">
+          El nombre es obligatorio.
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label class="form-label form-required">Apellido Paterno</label>
+        <input class="form-control" formControlName="apellidoPaterno">
+        <div class="form-help text-danger" *ngIf="form.get('apellidoPaterno')?.touched && form.get('apellidoPaterno')?.hasError('required')">
+          El apellido paterno es obligatorio.
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label class="form-label">Apellido Materno</label>
+        <input class="form-control" formControlName="apellidoMaterno">
+      </div>
+
+      <div class="col-6 col-md-2">
+        <label class="form-label">Edad</label>
+        <input type="number" class="form-control" formControlName="edad" min="0">
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" formControlName="email" placeholder="nombre@correo.cl">
+        <div class="form-help text-danger" *ngIf="form.get('email')?.touched && form.get('email')?.hasError('email')">
+          Ingresa un email válido.
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label class="form-label">Teléfono</label>
+        <input class="form-control" formControlName="telefono" placeholder="+56 9 1234 5678">
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Dirección</label>
+        <input class="form-control" formControlName="direccion" placeholder="Calle 123, Comuna, Ciudad">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Mascotas -->
+  <fieldset class="form-section">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <legend class="m-0">Mascotas</legend>
+      <button class="btn btn-sm btn-brand" type="button" (click)="addMascota()">+ Añadir mascota</button>
+    </div>
+
+    <div formArrayName="mascotas" class="vstack gap-3">
+      <div *ngFor="let m of mascotas.controls; index as i" [formGroupName]="i" class="pet-card">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-3">
+            <label class="form-label form-required">Nombre</label>
+            <input class="form-control" formControlName="nombre" placeholder="Firulais">
+            <div class="form-help text-danger" *ngIf="m.get('nombre')?.touched && m.get('nombre')?.hasError('required')">
+              El nombre de la mascota es obligatorio.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-3">
+            <label class="form-label form-required">Especie</label>
+            <select class="form-select" formControlName="especie">
+              <option>Perro</option><option>Gato</option><option>Ave</option><option>Reptil</option><option>Otro</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-3">
+            <label class="form-label">Raza</label>
+            <input class="form-control" formControlName="raza" placeholder="Mestizo">
+          </div>
+
+          <div class="col-6 col-md-1">
+            <label class="form-label">Edad</label>
+            <input type="number" class="form-control" formControlName="edadAnios" min="0">
+          </div>
+
+          <div class="col-6 col-md-1">
+            <label class="form-label">Peso</label>
+            <input type="number" step="0.1" class="form-control" formControlName="pesoKg" min="0">
+          </div>
+
+          <div class="col-12 col-md-1 text-end">
+            <button class="btn btn-outline-danger" type="button" (click)="removeMascota(i)">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-brand" type="button" (click)="save()">Guardar registro</button>
+    <a class="btn btn-outline-secondary" routerLink="/appointments">Agendar cita</a>
+  </div>
+</form>

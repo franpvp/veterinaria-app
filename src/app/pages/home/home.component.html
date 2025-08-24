@@ -1,0 +1,43 @@
+<section class="hero mb-4">
+  <app-carousel [banners]="banners"></app-carousel>
+</section>
+
+<!-- Destacados -->
+<section>
+  <h2 class="section-title mb-3">Destacados</h2>
+  <p class="text-muted">Revisa nuestras ofertas en atención médica, medicamentos y accesorios.</p>
+
+  <div class="row g-3">
+    <!-- Card: Atención Médica -->
+    <div class="col-12 col-md-6">
+      <div class="p-4 rounded-3 border d-flex align-items-center justify-content-between">
+        <div class="me-3">
+          <h5 class="mb-1">Atención Médica</h5>
+          <p class="mb-2">Agenda tu cita y añade la consulta al carrito automáticamente.</p>
+          <a routerLink="/appointments" class="btn btn-brand">Agendar ahora</a>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=900&auto=format&fit=crop"
+          alt="Atención médica veterinaria"
+          width="180"
+          class="rounded-3 d-none d-md-block">
+      </div>
+    </div>
+
+    <!-- Card: Tienda -->
+    <div class="col-12 col-md-6">
+      <div class="p-4 rounded-3 border d-flex align-items-center justify-content-between">
+        <div class="me-3">
+          <h5 class="mb-1">Tienda</h5>
+          <p class="mb-2">Medicamentos y accesorios para el bienestar de tu mascota.</p>
+          <a routerLink="/shop" class="btn btn-brand">Ir a la Tienda</a>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1544568100-847a948585b9?q=80&w=900&auto=format&fit=crop"
+          alt="Tienda de mascotas"
+          width="180"
+          class="rounded-3 d-none d-md-block">
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+:host { display: block; }
+.section-title { font-weight: 700; border-left: 6px solid var(--accent, #ff8a00); padding-left: .5rem; }
+
+.form-card{
+  max-width: 760px;
+  border: 1px solid #e8eeee;
+  border-radius: 12px;
+  padding: 1.25rem;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.03);
+}
+.form-required::after{ content:" *"; color:#d00; }
+.form-help{ font-size: .85rem; margin-top: .25rem; }
+
+.btn-brand{ background: var(--brand, #1f8b8b); color: #fff; border: none; }
+.btn-brand:hover{ background: var(--brand-2, #0f5b5b); }
